@@ -1,5 +1,7 @@
 ---
 title: Unit 2 · Models and Databases
+hide:
+    - toc
 ---
 
 # Unit 2 — Model, Administration Site and Form Processing

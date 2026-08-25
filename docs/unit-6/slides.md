@@ -1,5 +1,7 @@
 ---
 title: Unit 6 · Deployment and Beyond
+hide:
+    - toc
 ---
 
 # Unit 6 — Internationalization, Security and Deployment

@@ -1,5 +1,7 @@
 ---
 title: Unit 4 · Users and Session
+hide:
+    - toc
 ---
 
 # Unit 4 — Users, Caching and Subframework

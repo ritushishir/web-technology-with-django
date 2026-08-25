@@ -1,5 +1,7 @@
 ---
 title: Unit 3 · Beyond Basics
+hide:
+    - toc
 ---
 
 # Unit 3 — Views, URLConfs, Template Engine and Non-HTML Content

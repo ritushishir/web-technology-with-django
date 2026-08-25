@@ -1,5 +1,7 @@
 ---
 title: Unit 5 · Middleware
+hide:
+    - toc
 ---
 
 # Unit 5 — Middleware, Legacy Databases and Admin Interface

@@ -1,5 +1,7 @@
 ---
 title: Unit 1 · Django Basics
+hide:
+    - toc
 ---
 
 # Unit 1 — Django Basics
