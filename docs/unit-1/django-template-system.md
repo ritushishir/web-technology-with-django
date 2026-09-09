@@ -192,6 +192,16 @@ block content %}
 
 ## Where to Next
 
+This is the last topic in Unit 1. Two short assignments turn what you have built into a project
+that is ready for Unit 2 — do them in order:
+
+- **[Assignment 1 — Put Your Project on GitHub](project-on-github.md)** — `.gitignore`, a README,
+  and a repository you can hand to anyone
+- **[Assignment 2 — Make the Front Door Work](root-url-and-database-prep.md)** — point `/` at the
+  song list and get ready for a real database
+
+Going further with templates:
+
 - [Deep Dive - Django Template System](../unit-3/deep-dive-django-templates.md) — context processors,
   custom tags and filters, custom loaders, standalone mode
 

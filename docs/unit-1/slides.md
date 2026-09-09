@@ -541,4 +541,19 @@ Students should leave the session having done all of this:
 ??? question "Where would you put markup that appears on every page?"
 
     In `base.html`, inside blocks that child templates extend — never copied per page.
+
+---
+
+## 29. Assignments — Before Unit 2
+
+Unit 2 starts from **your** project, so it has to be somewhere I can reach and in a state
+that is ready for a database. Two assignments, done in order.
+
+| # | Assignment | What you do |
+|---|---|---|
+| **1** | [Put Your Project on GitHub](project-on-github.md) | Name the repository whatever you like — but write `.gitignore` and `requirements.txt` **before** you push |
+| **2** | [Make the Front Door Work](root-url-and-database-prep.md) | `/` shows the song list. Choose redirect or root-mount, say in your README which and why, and confirm your database server runs |
+
+**Submit:** the repository URL, before the first session of Unit 2.
+
 ---

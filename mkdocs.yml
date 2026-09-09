@@ -94,6 +94,9 @@ nav:
           - Mapping URLs to Views: unit-1/mapping-urls-to-views.md
           - Error Pages and Debugging: unit-1/error-pages-and-debugging.md
           - The Django Template System: unit-1/django-template-system.md
+      - Assignments:
+          - 1. Put Your Project on GitHub: unit-1/project-on-github.md
+          - 2. Make the Front Door Work: unit-1/root-url-and-database-prep.md
 
   - 2. Models and Databases:
       - Class Slides: unit-2/slides.md
