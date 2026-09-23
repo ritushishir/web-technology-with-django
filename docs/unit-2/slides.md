@@ -607,6 +607,12 @@ message = forms.CharField(
 - [ ] Build the standard `FeedbackForm` end to end, with custom validation
 - [ ] Build the `SongForm` ModelForm for create **and** update
 
+The unit assignments walk through all of it, and end with a demoable product:
+
+→ [Assignment 3 — Songs from the Database](songs-from-the-database.md) ·
+[Assignment 4 — Run the Site from the Admin](running-the-site-from-the-admin.md) ·
+[Assignment 5 — Let Visitors Create Records](forms-and-user-submissions.md)
+
 ---
 
 ## 34. Recap
