@@ -71,8 +71,8 @@ to write, which Django does **not** ship.
 
 ```python title="geetshala/settings.py"
 LOGIN_URL = 'login'
-LOGIN_REDIRECT_URL = 'songs:song_list'
-LOGOUT_REDIRECT_URL = 'songs:song_list'
+LOGIN_REDIRECT_URL = 'song_list' // check the namespace for song listing page
+LOGOUT_REDIRECT_URL = 'song_list' 
 ```
 
 ### The templates Django is looking for
@@ -134,7 +134,7 @@ def signup(request):
             user = form.save()
             login(request, user)
             messages.success(request, f"Welcome, {user.username}.")
-            return redirect('songs:song_list')
+            return redirect('song_list')
     else:
         form = UserCreationForm()
     return render(request, 'registration/signup.html', {'form': form})
@@ -251,7 +251,84 @@ has to be rewritten. The setting is indirection that costs nothing today.
 **`null=True`** because your existing songs have no author, and because Assignment 4 taught you what
 happens otherwise.
 
-Show it on the detail page: `Added by {{ song.created_by|default:"unknown" }}`.
+### Capture the logged-in user when a song is saved
+
+The field exists, but nothing fills it yet. The person adding the song must **not** choose who
+added it. That comes from the session, not the form. Django has already attached the signed-in
+user to every request as `request.user`. All you do is copy it onto the song before it is saved.
+
+**1. Keep `created_by` out of the form.** If it is in `fields`, a dropdown of every user appears and
+anyone can claim any song was added by anyone else:
+
+```python title="songs/forms.py"
+class SongForm(forms.ModelForm):
+    class Meta:
+        model = Song
+        fields = ['title', 'genre', 'lyrics', 'release_date', 'is_published']   # no created_by
+```
+
+Use your own field list. The point is that `created_by` is not in it. Never use `fields = '__all__'`
+here.
+
+**2. Set it in the view.** In a `CreateView`, override `form_valid()`. It runs after validation
+passes and before the object is written to the database:
+
+```python title="songs/views.py"
+class SongCreateView(LoginRequiredMixin, CreateView):
+    model = Song
+    form_class = SongForm
+
+    def form_valid(self, form):
+        form.instance.created_by = self.request.user   # the unsaved Song the form built
+        messages.success(self.request, "Song added.")
+        return super().form_valid(form)                # this line does the save
+```
+
+`form.instance` is the `Song` object the form is about to save. Set the attribute **before**
+calling `super().form_valid(form)`. Set it after, and the row is already in the database without
+an author.
+
+If you still have a function-based create view, the same idea uses `commit=False`:
+
+```python title="songs/views.py"
+@login_required
+def song_create(request):
+    if request.method == 'POST':
+        form = SongForm(request.POST)
+        if form.is_valid():
+            song = form.save(commit=False)      # build the Song, don't hit the DB yet
+            song.created_by = request.user
+            song.save()                         # now save, with the author set
+            messages.success(request, "Song added.")
+            return redirect('songs:song_detail', song_id=song.id)
+    else:
+        form = SongForm()
+    return render(request, 'songs/song_form.html', {'form': form})
+```
+
+!!! warning "Login protection is what makes this safe"
+
+    `request.user` for a visitor who is not signed in is an `AnonymousUser`, not a row in the user
+    table. Assigning it to a `ForeignKey` raises
+    `ValueError: Cannot assign "<django.contrib.auth.models.AnonymousUser ...>": "Song.created_by" must be a "User" instance.`
+    `LoginRequiredMixin` / `@login_required` guarantees you never reach this line anonymously.
+    It is one more reason the protection goes on the view.
+
+**3. Leave it alone on edit.** `SongUpdateView` needs no `form_valid` change. Since
+`created_by` is not a form field, editing a song never touches it, and the original author stays.
+
+**4. Show it.** On the detail page:
+
+```html title="templates/songs/song_detail.html"
+<p>Added by {{ song.created_by|default:"unknown" }}</p>
+```
+
+Songs created before this migration have `created_by = NULL` and show "unknown". New ones show
+the username. To check, sign in, add a song, and open it in `/admin/`. The **Created by** field
+should name you.
+
+To list a user's own contributions later, use the `related_name` you set:
+`request.user.songs_added.all()`.
 
 ---
 
